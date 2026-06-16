@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voxel — Impressions 3D Sur Mesure</title>
+  <meta name="description"
+    content="Créations 3D personnalisées : illusions dual texte, cartes 3D de lieux, maps GPX en relief. Commandez en ligne et recevez votre pièce unique.">
+  <meta name="robots" content="index, follow">
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔮</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script type="module" crossorigin src="/assets/main-CnFhJyWh.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/main-CYZkMz1O.css">
+</head>
+
+<body>
+  <!-- Navigation -->
+  <nav class="nav" id="main-nav">
+    <a href="/" class="nav-logo">
+      <span class="logo-icon">🔮</span>
+      <span class="gradient-text">Voxel</span>
+    </a>
+    <div class="nav-links" id="nav-links">
+      <a href="/">Accueil</a>
+      <a href="/products.html">Produits</a>
+      <a href="#how-it-works">Comment ça marche</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div class="flex items-center gap-4">
+      <a href="/cart.html" class="nav-cart">
+        🛒 <span>Panier</span>
+        <span class="cart-badge" id="cart-badge">0</span>
+      </a>
+      <div class="nav-mobile-toggle" id="nav-toggle">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-video-bg">
+      <!-- Replace with your video: <video autoplay muted loop playsinline src="/videos/hero.mp4"></video> -->
+      <div class="video-placeholder"
+        style="width:100%;height:100%;background: radial-gradient(ellipse at center, #1a1a2e 0%, #0a0a0f 70%);"></div>
+    </div>
+    <div class="particles-container"></div>
+    <div class="hero-content">
+      <div class="reveal">
+        <h1>
+          <span class="gradient-text">L'Art de la</span><br>
+          Création 3D
+        </h1>
+      </div>
+      <p class="reveal" style="transition-delay: 200ms;">
+        Des sculptures uniques imprimées en 3D : illusions optiques, cartes en relief de vos lieux préférés, et vos
+        parcours GPX immortalisés.
+      </p>
+      <div class="hero-cta reveal" style="transition-delay: 400ms;">
+        <a href="/products.html" class="btn btn-primary btn-lg">Découvrir nos créations</a>
+        <a href="#how-it-works" class="btn btn-secondary btn-lg">Comment ça marche ?</a>
+      </div>
+    </div>
+    <div class="scroll-indicator-wrap">
+      <div class="scroll-mouse"></div>
+      <span>Scroll</span>
+    </div>
+  </section>
+
+  <!-- Products Preview -->
+  <section class="section" id="products-preview">
+    <div class="container">
+      <div class="section-header reveal">
+        <h2>Nos <span class="gradient-text">Créations</span></h2>
+        <p class="subtitle">Trois produits uniques, entièrement personnalisables, imprimés en 3D avec passion.</p>
+      </div>
+      <div class="grid grid-3 stagger-children">
+        <!-- Product 1 -->
+        <div class="card tilt-card" id="preview-dual-text">
+          <div class="card-image">
+            <div class="gallery-placeholder"
+              style="width:100%;height:240px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#1a1a2e,#2d1b69);font-size:4rem;">
+              🔤
+            </div>
+            <span class="card-badge">Populaire</span>
+          </div>
+          <div class="card-body">
+            <div class="card-title">Dual Texte Illusion 3D</div>
+            <p class="card-description">Deux textes, une sculpture. Un effet bluffant qui change selon l'angle de vue.
+            </p>
+            <div class="card-price">29,99€</div>
+            <div class="card-actions">
+              <a href="/product-dual-text.html" class="btn btn-primary">Découvrir</a>
+              <a href="/product-dual-text.html#demo" class="btn btn-secondary">Démo</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 2 -->
+        <div class="card tilt-card" id="preview-3d-map">
+          <div class="card-image">
+            <div class="gallery-placeholder"
+              style="width:100%;height:240px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0d2137,#1a4a3a);font-size:4rem;">
+              🗺️
+            </div>
+            <span class="card-badge"
+              style="background: var(--color-accent-cyan); color: var(--color-bg-primary);">Nouveau</span>
+          </div>
+          <div class="card-body">
+            <div class="card-title">Map 3D de Lieu</div>
+            <p class="card-description">Transformez n'importe quel lieu en carte 3D imprimée avec un relief saisissant.
+            </p>
+            <div class="card-price">49,99€</div>
+            <div class="card-actions">
+              <a href="/product-3d-map.html" class="btn btn-primary">Découvrir</a>
+              <a href="/product-3d-map.html#demo" class="btn btn-secondary">Démo</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Product 3 -->
+        <div class="card tilt-card" id="preview-gpx-map">
+          <div class="card-image">
+            <div class="gallery-placeholder"
+              style="width:100%;height:240px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#1a2a0d,#3a2a0a);font-size:4rem;">
+              📍
+            </div>
+          </div>
+          <div class="card-body">
+            <div class="card-title">Map 3D depuis GPX</div>
+            <p class="card-description">Votre parcours rando, vélo ou course immortalisé en relief 3D à partir de vos
+              fichiers GPX.</p>
+            <div class="card-price">59,99€</div>
+            <div class="card-actions">
+              <a href="/product-gpx-map.html" class="btn btn-primary">Découvrir</a>
+              <a href="/product-gpx-map.html#demo" class="btn btn-secondary">Démo</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stats -->
+  <section class="section"
+    style="background: var(--color-bg-secondary); border-top: var(--border-subtle); border-bottom: var(--border-subtle);">
+    <div class="container">
+      <div class="stats-grid reveal">
+        <div class="stat-item">
+          <div class="stat-number" data-counter="150" data-suffix="+">0</div>
+          <div class="stat-label">Créations livrées</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" data-counter="100" data-suffix="%">0</div>
+          <div class="stat-label">Satisfaction client</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" data-counter="3">0</div>
+          <div class="stat-label">Produits uniques</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-number" data-counter="48" data-suffix="h">0</div>
+          <div class="stat-label">Délai moyen</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="section" id="how-it-works">
+    <div class="container">
+      <div class="section-header reveal">
+        <h2>Comment <span class="gradient-text">ça marche</span> ?</h2>
+        <p class="subtitle">De votre idée à votre création 3D en 3 étapes simples.</p>
+      </div>
+      <div class="steps-container stagger-children">
+        <div class="step-item">
+          <div class="step-number pulse-glow">1</div>
+          <h4>Choisissez votre produit</h4>
+          <p>Sélectionnez parmi nos créations : illusion dual texte, carte 3D de lieu ou map GPX.</p>
+        </div>
+        <div class="step-item">
+          <div class="step-number">2</div>
+          <h4>Personnalisez</h4>
+          <p>Envoyez vos textes, votre adresse ou votre fichier GPX. Demandez une démo gratuite !</p>
+        </div>
+        <div class="step-item">
+          <div class="step-number">3</div>
+          <h4>Recevez votre création</h4>
+          <p>Nous imprimons et livrons votre pièce unique dans les 48h après validation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Newsletter / Discount Section -->
+  <section class="section" id="contact"
+    style="background: var(--color-bg-secondary); border-top: var(--border-subtle);">
+    <div class="container">
+      <div class="text-center reveal" style="max-width: 600px; margin: 0 auto;">
+        <h2 style="margin-bottom: var(--space-4);">🎁 <span class="gradient-text-hot">-10% sur votre 1ère
+            commande</span></h2>
+        <p style="margin-bottom: var(--space-6);">Inscrivez votre email et recevez immédiatement votre code promo de
+          réduction.</p>
+        <form class="discount-form flex gap-2" id="newsletter-form" style="max-width: 400px; margin: 0 auto;">
+          <input type="email" placeholder="votre@email.com" required style="flex: 1;">
+          <button type="submit" class="btn btn-danger">Obtenir</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="nav-logo" style="margin-bottom: var(--space-2);">
+            <span class="logo-icon">🔮</span>
+            <span class="gradient-text">Voxel</span>
+          </div>
+          <p>Créations 3D personnalisées, imprimées avec passion. Chaque pièce est unique.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Produits</h4>
+          <a href="/product-dual-text.html">Dual Texte Illusion</a>
+          <a href="/product-3d-map.html">Map 3D de Lieu</a>
+          <a href="/product-gpx-map.html">Map 3D depuis GPX</a>
+        </div>
+        <div class="footer-col">
+          <h4>Liens</h4>
+          <a href="/products.html">Tous les produits</a>
+          <a href="/cart.html">Mon panier</a>
+          <a href="#how-it-works">Comment ça marche</a>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <a href="mailto:contact@Voxel.fr">contact@Voxel.fr</a>
+          <a href="#contact">Newsletter</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Voxel. Tous droits réservés.</span>
+        <span>Fait avec 🔮 et beaucoup de PLA</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Discount Popup -->
+  <div class="discount-popup" id="discount-popup">
+    <div class="glass">
+      <span class="discount-close"
+        onclick="document.getElementById('discount-popup').classList.remove('active')">✕</span>
+      <h4>🎉 Offre spéciale !</h4>
+      <p style="font-size: var(--text-sm);">Inscrivez-vous et obtenez <strong>-10%</strong> sur votre première commande.
+      </p>
+      <form class="discount-form">
+        <input type="email" placeholder="votre@email.com" required>
+        <button type="submit" class="btn btn-danger btn-sm">OK</button>
+      </form>
+    </div>
+  </div>
+
+</body>
+
+</html>

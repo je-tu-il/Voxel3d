@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dual Texte Illusion 3D — Voxel</title>
+    <meta name="description"
+        content="Sculpture 3D qui affiche deux mots différents selon l'angle de vue. Personnalisez vos textes et commandez en ligne.">
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔮</text></svg>">
+  <script type="module" crossorigin src="/assets/main-CnFhJyWh.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/main-CYZkMz1O.css">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="nav scrolled" id="main-nav">
+        <a href="/" class="nav-logo">
+            <span class="logo-icon">🔮</span>
+            <span class="gradient-text">Voxel</span>
+        </a>
+        <div class="nav-links">
+            <a href="/">Accueil</a>
+            <a href="/products.html">Produits</a>
+            <a href="/#how-it-works">Comment ça marche</a>
+            <a href="/#contact">Contact</a>
+        </div>
+        <div class="flex items-center gap-4">
+            <a href="/cart.html" class="nav-cart">
+                🛒 <span>Panier</span>
+                <span class="cart-badge">0</span>
+            </a>
+            <div class="nav-mobile-toggle" id="nav-toggle">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <section class="product-hero">
+        <div class="container">
+            <div class="product-layout">
+                <!-- Gallery -->
+                <div class="product-gallery tilt-card reveal-left">
+                    <!-- TODO: Replace with real photos/video -->
+                    <div class="gallery-placeholder" style="font-size: 6rem;">
+                        🔤
+                        <p style="font-size: var(--text-sm); margin-top: var(--space-4);">📸 Ajoutez une photo ou vidéo
+                            de l'illusion dual texte ici</p>
+                    </div>
+                    <span class="card-badge">⭐ Best-seller</span>
+                </div>
+
+                <!-- Product Info -->
+                <div class="product-info reveal-right">
+                    <span class="product-category">Illusion Optique</span>
+                    <h1>Dual Texte<br><span class="gradient-text">Illusion 3D</span></h1>
+                    <p class="product-desc">
+                        Une sculpture 3D qui affiche <strong>deux mots différents</strong> selon l'angle sous lequel
+                        vous la regardez.
+                        Un effet bluffant, parfait comme cadeau personnalisé, décoration originale, ou pour surprendre
+                        vos proches.
+                        Chaque pièce est imprimée en PLA haute qualité dans la couleur de votre choix.
+                    </p>
+
+                    <div class="product-price-wrap">
+                        <span class="card-price" style="font-size: var(--text-3xl);">29,99€</span>
+                        <span class="badge">À partir de</span>
+                    </div>
+                    <div class="social-proof">
+                        <span class="proof-dot"></span>
+                        <span>127 commandes ce mois · ⭐ 4.9/5</span>
+                    </div>
+
+                    <!-- Size selector -->
+                    <div class="form-group">
+                        <label>Taille</label>
+                        <select id="product-option" style="max-width: 300px;">
+                            <option value="0">Petite (10cm) — 29,99€</option>
+                            <option value="1">Moyenne (15cm) — 39,99€</option>
+                            <option value="2">Grande (20cm) — 49,99€</option>
+                        </select>
+                    </div>
+
+                    <ul class="product-features">
+                        <li><span class="feature-icon">✓</span> Personnalisation totale des 2 textes</li>
+                        <li><span class="feature-icon">✓</span> Impression PLA haute qualité</li>
+                        <li><span class="feature-icon">✓</span> Plusieurs tailles disponibles</li>
+                        <li><span class="feature-icon">✓</span> Livraison partout en France</li>
+                        <li><span class="feature-icon">✓</span> Effet garanti à 100%</li>
+                    </ul>
+
+                    <div class="product-actions">
+                        <button class="btn btn-primary btn-lg" id="add-to-cart-btn" style="flex: 1;">🛒 Ajouter au
+                            panier</button>
+                        <a href="#demo" class="btn btn-secondary btn-lg">Demander une démo</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo Section -->
+    <section class="section" id="demo" style="background: var(--color-bg-secondary); border-top: var(--border-subtle);">
+        <div class="container" style="max-width: 600px;">
+            <div class="section-header reveal">
+                <h2>Demander une <span class="gradient-text">Démo</span></h2>
+                <p class="subtitle">Envoyez-nous vos 2 textes et nous vous montrerons un aperçu de votre création.</p>
+            </div>
+
+            <form id="demo-form-dual-text" class="reveal"
+                style="background: var(--color-bg-card); padding: var(--space-8); border-radius: var(--radius-xl); border: var(--border-subtle);">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="demo-text1">✏️ Premier texte *</label>
+                        <input type="text" id="demo-text1" placeholder="Ex: AMOUR" required maxlength="20">
+                    </div>
+                    <div class="form-group">
+                        <label for="demo-text2">✏️ Deuxième texte *</label>
+                        <input type="text" id="demo-text2" placeholder="Ex: FAMILY" required maxlength="20">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="demo-email">📧 Votre email *</label>
+                    <input type="email" id="demo-email" placeholder="votre@email.com" required>
+                </div>
+                <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">✨ Envoyer ma demande de
+                    démo</button>
+                <p
+                    style="font-size: var(--text-xs); color: var(--color-text-muted); margin-top: var(--space-3); text-align: center;">
+                    Nous vous recontacterons par email avec un aperçu de votre création.
+                </p>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <span>© 2026 Voxel. Tous droits réservés.</span>
+                <a href="/products.html">← Retour aux produits</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>

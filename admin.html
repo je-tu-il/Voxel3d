@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Admin — Voxel</title>
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔮</text></svg>">
+</head>
+
+<body>
+    <!-- Admin Login Screen -->
+    <div class="admin-login" id="admin-login">
+        <div class="admin-login-card glass">
+            <div style="font-size: 3rem; margin-bottom: var(--space-4);">🔐</div>
+            <h2>Panel Admin</h2>
+            <p style="color: var(--color-text-muted);">Accès réservé. Veuillez entrer le mot de passe.</p>
+            <form id="admin-login-form">
+                <div class="form-group">
+                    <input type="password" id="admin-password" placeholder="Mot de passe" required
+                        autocomplete="current-password">
+                </div>
+                <p class="login-error"
+                    style="display: none; color: var(--color-accent-magenta); font-size: var(--text-sm); margin-bottom: var(--space-4);">
+                    Mot de passe incorrect.</p>
+                <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">Connexion</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard (hidden until authenticated) -->
+    <div class="admin-container" id="admin-container">
+        <!-- Admin Nav -->
+        <nav class="nav scrolled" style="background: rgba(10, 10, 15, 0.95);">
+            <a href="/" class="nav-logo"><span class="logo-icon">🔮</span><span class="gradient-text">Admin</span></a>
+            <div class="flex items-center gap-4">
+                <a href="/" class="btn btn-secondary btn-sm">↗ Voir le site</a>
+                <button class="btn btn-sm" id="admin-logout"
+                    style="color: var(--color-accent-magenta);">Déconnexion</button>
+            </div>
+        </nav>
+
+        <div class="container" style="padding-top: calc(var(--nav-height) + var(--space-6));">
+            <div class="admin-header">
+                <h1>Dashboard <span class="gradient-text">Admin</span></h1>
+            </div>
+
+            <!-- Stats Cards -->
+            <div class="admin-stats">
+                <div class="admin-stat-card">
+                    <div class="stat-label">Commandes</div>
+                    <div class="stat-value gradient-text" id="stat-orders">0</div>
+                </div>
+                <div class="admin-stat-card">
+                    <div class="stat-label">Demandes de démo</div>
+                    <div class="stat-value" style="color: var(--color-accent-purple);" id="stat-demos">0</div>
+                </div>
+                <div class="admin-stat-card">
+                    <div class="stat-label">Emails inscrits</div>
+                    <div class="stat-value" style="color: var(--color-accent-green);" id="stat-emails">0</div>
+                </div>
+                <div class="admin-stat-card">
+                    <div class="stat-label">Chiffre d'affaires</div>
+                    <div class="stat-value" style="color: var(--color-accent-orange);" id="stat-revenue">0€</div>
+                </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="admin-tabs">
+                <div class="admin-tab active" data-panel="panel-tunnel">🔄 Tunnel</div>
+                <div class="admin-tab" data-panel="panel-orders">📦 Commandes</div>
+                <div class="admin-tab" data-panel="panel-demos">🔍 Démos</div>
+                <div class="admin-tab" data-panel="panel-emails">📧 Emails</div>
+            </div>
+
+            <!-- Panel: Tunnel de conversation -->
+            <div class="admin-panel active" id="panel-tunnel">
+                <h3 style="margin-bottom: var(--space-6);">🔄 Tunnel de Conversation</h3>
+                <p style="color: var(--color-text-muted); margin-bottom: var(--space-6); font-size: var(--text-sm);">
+                    Historique détaillé de toutes les interactions utilisateurs : inscriptions, demandes de démo,
+                    commandes, paiements.
+                </p>
+                <div class="tunnel-timeline" id="tunnel-timeline">
+                    <p style="text-align: center; padding: var(--space-8); color: var(--color-text-muted);">
+                        Aucune activité enregistrée.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Panel: Commandes -->
+            <div class="admin-panel" id="panel-orders">
+                <h3 style="margin-bottom: var(--space-6);">📦 Commandes</h3>
+                <div style="overflow-x: auto;">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Date</th>
+                                <th>Client</th>
+                                <th>Produits</th>
+                                <th>Total</th>
+                                <th>Statut</th>
+                            </tr>
+                        </thead>
+                        <tbody id="orders-list">
+                            <tr>
+                                <td colspan="6" style="text-align: center; padding: var(--space-8);">Aucune commande
+                                    pour le moment.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Panel: Demandes de démo -->
+            <div class="admin-panel" id="panel-demos">
+                <h3 style="margin-bottom: var(--space-6);">🔍 Demandes de Démo</h3>
+                <div style="overflow-x: auto;">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Produit</th>
+                                <th>Email</th>
+                                <th>Détails</th>
+                                <th>Statut</th>
+                            </tr>
+                        </thead>
+                        <tbody id="demos-list">
+                            <tr>
+                                <td colspan="5" style="text-align: center; padding: var(--space-8);">Aucune demande de
+                                    démo.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Panel: Emails -->
+            <div class="admin-panel" id="panel-emails">
+                <h3 style="margin-bottom: var(--space-6);">📧 Emails Inscrits</h3>
+                <div style="overflow-x: auto;">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Email</th>
+                                <th>Date d'inscription</th>
+                                <th>Code promo</th>
+                            </tr>
+                        </thead>
+                        <tbody id="emails-list">
+                            <tr>
+                                <td colspan="3" style="text-align: center; padding: var(--space-8);">Aucun email
+                                    inscrit.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>

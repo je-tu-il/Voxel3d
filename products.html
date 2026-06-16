@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nos Produits — Voxel</title>
+    <meta name="description"
+        content="Découvrez nos créations 3D : illusions dual texte, cartes 3D de lieux, maps GPX en relief.">
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔮</text></svg>">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="nav" id="main-nav">
+        <a href="/" class="nav-logo">
+            <span class="logo-icon">🔮</span>
+            <span class="gradient-text">Voxel</span>
+        </a>
+        <div class="nav-links" id="nav-links">
+            <a href="/">Accueil</a>
+            <a href="/products.html">Produits</a>
+            <a href="/#how-it-works">Comment ça marche</a>
+            <a href="/#contact">Contact</a>
+        </div>
+        <div class="flex items-center gap-4">
+            <a href="/cart.html" class="nav-cart">
+                🛒 <span>Panier</span>
+                <span class="cart-badge" id="cart-badge">0</span>
+            </a>
+            <div class="nav-mobile-toggle" id="nav-toggle">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Products Header -->
+    <section class="product-hero">
+        <div class="container">
+            <div class="section-header reveal">
+                <h1>Nos <span class="gradient-text">Créations</span></h1>
+                <p class="subtitle">Chaque produit est unique, personnalisé et imprimé en 3D avec soin.</p>
+            </div>
+
+            <div class="grid grid-3 stagger-children">
+                <!-- Dual Text -->
+                <div class="card tilt-card">
+                    <div class="card-image">
+                        <div class="gallery-placeholder"
+                            style="width:100%;height:280px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#1a1a2e,#2d1b69);font-size:5rem;">
+                            🔤
+                        </div>
+                        <span class="card-badge">Populaire</span>
+                    </div>
+                    <div class="card-body">
+                        <div style="margin-bottom: var(--space-2);"><span class="badge">Illusion Optique</span></div>
+                        <div class="card-title">Dual Texte Illusion 3D</div>
+                        <p class="card-description">Une sculpture qui affiche deux mots différents selon l'angle de vue.
+                            Personnalisable avec les textes de votre choix.</p>
+                        <ul class="product-features" style="margin: var(--space-4) 0;">
+                            <li><span class="feature-icon">✓</span> 2 textes personnalisés</li>
+                            <li><span class="feature-icon">✓</span> 3 tailles disponibles</li>
+                            <li><span class="feature-icon">✓</span> Effet garanti</li>
+                        </ul>
+                        <div class="card-price" style="margin-bottom: var(--space-4);">À partir de 29,99€</div>
+                        <div class="card-actions">
+                            <a href="/product-dual-text.html" class="btn btn-primary" style="flex:1;">Voir le
+                                produit</a>
+                            <a href="/product-dual-text.html#demo" class="btn btn-secondary">Démo</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3D Map -->
+                <div class="card tilt-card">
+                    <div class="card-image">
+                        <div class="gallery-placeholder"
+                            style="width:100%;height:280px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#0d2137,#1a4a3a);font-size:5rem;">
+                            🗺️
+                        </div>
+                        <span class="card-badge"
+                            style="background: var(--color-accent-cyan); color: var(--color-bg-primary);">Nouveau</span>
+                    </div>
+                    <div class="card-body">
+                        <div style="margin-bottom: var(--space-2);"><span class="badge">Cartographie 3D</span></div>
+                        <div class="card-title">Map 3D de Lieu</div>
+                        <p class="card-description">Transformez n'importe quel lieu en carte 3D imprimée. Votre
+                            quartier, votre ville, un lieu cher à votre cœur.</p>
+                        <ul class="product-features" style="margin: var(--space-4) 0;">
+                            <li><span class="feature-icon">✓</span> N'importe quel lieu</li>
+                            <li><span class="feature-icon">✓</span> Relief topographique</li>
+                            <li><span class="feature-icon">✓</span> Cadre inclus (option)</li>
+                        </ul>
+                        <div class="card-price" style="margin-bottom: var(--space-4);">À partir de 49,99€</div>
+                        <div class="card-actions">
+                            <a href="/product-3d-map.html" class="btn btn-primary" style="flex:1;">Voir le produit</a>
+                            <a href="/product-3d-map.html#demo" class="btn btn-secondary">Démo</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- GPX Map -->
+                <div class="card tilt-card">
+                    <div class="card-image">
+                        <div class="gallery-placeholder"
+                            style="width:100%;height:280px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#1a2a0d,#3a2a0a);font-size:5rem;">
+                            📍
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div style="margin-bottom: var(--space-2);"><span class="badge">Cartographie 3D</span></div>
+                        <div class="card-title">Map 3D depuis GPX</div>
+                        <p class="card-description">Envoyez votre fichier GPX et recevez votre parcours (randonnée,
+                            vélo, course) imprimé en 3D avec relief.</p>
+                        <ul class="product-features" style="margin: var(--space-4) 0;">
+                            <li><span class="feature-icon">✓</span> Compatible GPX</li>
+                            <li><span class="feature-icon">✓</span> Données d'altitude</li>
+                            <li><span class="feature-icon">✓</span> Socle inclus</li>
+                        </ul>
+                        <div class="card-price" style="margin-bottom: var(--space-4);">À partir de 59,99€</div>
+                        <div class="card-actions">
+                            <a href="/product-gpx-map.html" class="btn btn-primary" style="flex:1;">Voir le produit</a>
+                            <a href="/product-gpx-map.html#demo" class="btn btn-secondary">Démo</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <span>© 2026 Voxel. Tous droits réservés.</span>
+                <span>Fait avec 🔮 et beaucoup de PLA</span>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>

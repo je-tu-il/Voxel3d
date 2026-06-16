@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Map 3D de Lieu — Voxel</title>
+    <meta name="description"
+        content="Transformez n'importe quel lieu en carte 3D imprimée avec un relief saisissant. Commandez en ligne.">
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔮</text></svg>">
+  <script type="module" crossorigin src="/assets/main-CnFhJyWh.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/main-CYZkMz1O.css">
+</head>
+
+<body>
+    <nav class="nav scrolled">
+        <a href="/" class="nav-logo"><span class="logo-icon">🔮</span><span class="gradient-text">Voxel</span></a>
+        <div class="nav-links">
+            <a href="/">Accueil</a>
+            <a href="/products.html">Produits</a>
+            <a href="/#how-it-works">Comment ça marche</a>
+            <a href="/#contact">Contact</a>
+        </div>
+        <div class="flex items-center gap-4">
+            <a href="/cart.html" class="nav-cart">🛒 <span>Panier</span><span class="cart-badge">0</span></a>
+            <div class="nav-mobile-toggle" id="nav-toggle"><span></span><span></span><span></span></div>
+        </div>
+    </nav>
+
+    <section class="product-hero">
+        <div class="container">
+            <div class="product-layout">
+                <div class="product-gallery tilt-card reveal-left">
+                    <div class="gallery-placeholder" style="font-size: 6rem;">
+                        🗺️
+                        <p style="font-size: var(--text-sm); margin-top: var(--space-4);">📸 Ajoutez une photo de la map
+                            3D ici</p>
+                    </div>
+                    <span class="card-badge">🎁 Idée cadeau</span>
+                </div>
+
+                <div class="product-info reveal-right">
+                    <span class="product-category">Cartographie 3D</span>
+                    <h1>Map 3D<br><span class="gradient-text">de Lieu</span></h1>
+                    <p class="product-desc">
+                        Transformez <strong>n'importe quel lieu dans le monde</strong> en une magnifique carte 3D
+                        imprimée.
+                        Votre quartier, votre ville natale, un lieu de vacances... immortalisé en relief avec un détail
+                        saisissant.
+                        Les rues, bâtiments et topographie sont reproduits fidèlement.
+                    </p>
+
+                    <div class="product-price-wrap">
+                        <span class="card-price" style="font-size: var(--text-3xl);">49,99€</span>
+                        <span class="badge">À partir de</span>
+                    </div>
+                    <div class="social-proof">
+                        <span class="proof-dot"></span>
+                        <span>89 commandes ce mois · ⭐ 4.8/5</span>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Taille</label>
+                        <select id="product-option" style="max-width: 300px;">
+                            <option value="0">Standard (15×15cm) — 49,99€</option>
+                            <option value="1">Large (20×20cm) — 69,99€</option>
+                            <option value="2">XL (30×30cm) — 89,99€</option>
+                        </select>
+                    </div>
+
+                    <ul class="product-features">
+                        <li><span class="feature-icon">✓</span> N'importe quel lieu dans le monde</li>
+                        <li><span class="feature-icon">✓</span> Relief topographique précis</li>
+                        <li><span class="feature-icon">✓</span> Noms de rues en relief</li>
+                        <li><span class="feature-icon">✓</span> Cadre inclus (optionnel)</li>
+                        <li><span class="feature-icon">✓</span> Haute résolution d'impression</li>
+                    </ul>
+
+                    <div class="product-actions">
+                        <button class="btn btn-primary btn-lg" id="add-to-cart-btn" style="flex: 1;">🛒 Ajouter au
+                            panier</button>
+                        <a href="#demo" class="btn btn-secondary btn-lg">Demander une démo</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Demo Section -->
+    <section class="section" id="demo" style="background: var(--color-bg-secondary); border-top: var(--border-subtle);">
+        <div class="container" style="max-width: 600px;">
+            <div class="section-header reveal">
+                <h2>Demander une <span class="gradient-text">Démo</span></h2>
+                <p class="subtitle">Indiquez le lieu et nous vous enverrons un aperçu de votre carte 3D.</p>
+            </div>
+
+            <form id="demo-form-3d-map" class="reveal"
+                style="background: var(--color-bg-card); padding: var(--space-8); border-radius: var(--radius-xl); border: var(--border-subtle);">
+                <div class="form-group">
+                    <label for="demo-location">📍 Lieu / Adresse / Zone *</label>
+                    <input type="text" id="demo-location" placeholder="Ex: Tour Eiffel, Paris / 12 rue de la Paix, Lyon"
+                        required>
+                    <small style="color: var(--color-text-muted); font-size: var(--text-xs);">Soyez le plus précis
+                        possible : adresse, quartier, ville...</small>
+                </div>
+                <div class="form-group">
+                    <label for="demo-email">📧 Votre email *</label>
+                    <input type="email" id="demo-email" placeholder="votre@email.com" required>
+                </div>
+                <div class="form-group">
+                    <label for="demo-notes">📝 Notes supplémentaires</label>
+                    <textarea id="demo-notes" rows="3"
+                        placeholder="Précisions sur la zone souhaitée, taille du périmètre..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">🗺️ Envoyer ma demande de
+                    démo</button>
+                <p
+                    style="font-size: var(--text-xs); color: var(--color-text-muted); margin-top: var(--space-3); text-align: center;">
+                    Nous vous recontacterons par email avec un aperçu de votre carte 3D.
+                </p>
+            </form>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <span>© 2026 Voxel. Tous droits réservés.</span>
+                <a href="/products.html">← Retour aux produits</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>
