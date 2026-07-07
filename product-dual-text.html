@@ -2,147 +2,186 @@
 <html lang="fr">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dual Texte Illusion 3D — Voxel</title>
-    <meta name="description"
-        content="Sculpture 3D qui affiche deux mots différents selon l'angle de vue. Personnalisez vos textes et commandez en ligne.">
-    <link rel="icon" type="image/svg+xml"
-        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔮</text></svg>">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dual Texte Illusion 3D — Sculpture personnalisée | VoxelPrint</title>
+  <meta name="description"
+    content="Sculpture 3D qui affiche deux mots différents selon l'angle. Personnalisez vos textes, choisissez votre taille. Livraison 48h. Satisfait ou remboursé 30j.">
+  <link rel="icon" type="image/png" href="/VoxelPrint.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 </head>
 
 <body>
-    <!-- Navigation -->
-    <nav class="nav scrolled" id="main-nav">
-        <a href="/" class="nav-logo">
-            <span class="logo-icon">🔮</span>
-            <span class="gradient-text">Voxel</span>
-        </a>
-        <div class="nav-links">
-            <a href="/">Accueil</a>
-            <a href="/products.html">Produits</a>
-            <a href="/#how-it-works">Comment ça marche</a>
-            <a href="/#contact">Contact</a>
+  <div class="bg-grid"></div>
+  <div id="ambient-glow"></div>
+
+  <!-- Navigation -->
+  <nav class="nav scrolled" id="main-nav">
+    <a href="/" class="nav-logo">
+      <img src="/VoxelPrint.png" alt="VoxelPrint" style="height:32px;">
+      <span class="nav-brand">VoxelPrint</span>
+    </a>
+    <div class="nav-links" id="nav-links">
+      <a href="/">Accueil</a>
+      <a href="/products.html">Produits</a>
+      <a href="/#how-it-works">Comment ça marche</a>
+    </div>
+    <div class="flex items-center gap-4">
+      <a href="/cart.html" class="nav-cart">
+        🛒 <span>Panier</span>
+        <span class="cart-badge" id="cart-badge">0</span>
+      </a>
+      <div class="nav-mobile-toggle" id="nav-toggle">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Trust Strip — visible AVANT tout scroll -->
+  <div style="height:var(--nav-height);"></div>
+  <div class="trust-strip">
+    <div class="trust-badge highlight">✅ Satisfait ou remboursé 30 jours</div>
+    <div class="trust-badge">🚚 Livraison offerte dès 49€</div>
+    <div class="trust-badge">🇫🇷 Fabriqué en France</div>
+    <div class="trust-badge">⭐ 4,9/5 · +150 créations</div>
+    <div class="trust-badge">🔒 Paiement 100% sécurisé</div>
+  </div>
+
+  <!-- Product Section -->
+  <section class="product-hero" style="padding-top:var(--space-12);">
+    <div class="container">
+      <div class="product-layout">
+
+        <!-- Gallery -->
+        <div class="product-gallery reveal-left">
+          <div class="gallery-placeholder" style="min-height:460px;width:100%;background:linear-gradient(135deg,rgba(26,122,191,0.2),rgba(46,204,214,0.1));">
+            <span style="font-size:6rem;z-index:1;position:relative;">🔤</span>
+            <p style="font-size:var(--text-sm);color:var(--color-text-muted);margin-top:var(--space-4);z-index:1;position:relative;">📸 Photo du produit à ajouter</p>
+          </div>
+          <span class="card-badge" style="top:var(--space-5);left:var(--space-5);">⭐ Best-seller</span>
         </div>
-        <div class="flex items-center gap-4">
-            <a href="/cart.html" class="nav-cart">
-                🛒 <span>Panier</span>
-                <span class="cart-badge">0</span>
-            </a>
-            <div class="nav-mobile-toggle" id="nav-toggle">
-                <span></span><span></span><span></span>
+
+        <!-- Product Info -->
+        <div class="product-info reveal-right">
+          <a href="/products.html" style="display:inline-flex;align-items:center;gap:var(--space-2);color:var(--color-text-muted);font-size:var(--text-sm);margin-bottom:var(--space-4);">← Retour aux produits</a>
+          <span class="product-category">Illusion Optique</span>
+          <h1>Dual Texte<br><span class="gradient-text">Illusion 3D</span></h1>
+
+          <div class="social-proof" style="margin-bottom:var(--space-5);">
+            <span class="proof-dot"></span>
+            <span>127 commandes ce mois · ⭐ 4,9/5 · En stock — livraison 48h</span>
+          </div>
+
+          <p class="product-desc">
+            Une sculpture 3D qui affiche <strong>deux mots différents</strong> selon l'angle sous lequel vous la regardez.
+            Un effet bluffant, parfait comme cadeau personnalisé, décoration originale, ou pour surprendre vos proches.
+            Chaque pièce est imprimée en PLA haute qualité dans la couleur de votre choix.
+          </p>
+
+          <!-- Fascinations -->
+          <div class="fascinations" style="margin-bottom:var(--space-6);">
+            <div class="fascination-item">
+              <div class="fas-icon">💍</div>
+              <p>La sculpture qui affiche <strong>"MARIE"</strong> de face et <strong>"PIERRE"</strong> de côté — impossible à distinguer d'un cadeau de luxe.</p>
             </div>
-        </div>
-    </nav>
-
-    <section class="product-hero">
-        <div class="container">
-            <div class="product-layout">
-                <!-- Gallery -->
-                <div class="product-gallery tilt-card reveal-left">
-                    <!-- TODO: Replace with real photos/video -->
-                    <div class="gallery-placeholder" style="font-size: 6rem;">
-                        🔤
-                        <p style="font-size: var(--text-sm); margin-top: var(--space-4);">📸 Ajoutez une photo ou vidéo
-                            de l'illusion dual texte ici</p>
-                    </div>
-                    <span class="card-badge">⭐ Best-seller</span>
-                </div>
-
-                <!-- Product Info -->
-                <div class="product-info reveal-right">
-                    <span class="product-category">Illusion Optique</span>
-                    <h1>Dual Texte<br><span class="gradient-text">Illusion 3D</span></h1>
-                    <p class="product-desc">
-                        Une sculpture 3D qui affiche <strong>deux mots différents</strong> selon l'angle sous lequel
-                        vous la regardez.
-                        Un effet bluffant, parfait comme cadeau personnalisé, décoration originale, ou pour surprendre
-                        vos proches.
-                        Chaque pièce est imprimée en PLA haute qualité dans la couleur de votre choix.
-                    </p>
-
-                    <div class="product-price-wrap">
-                        <span class="card-price" style="font-size: var(--text-3xl);">29,99€</span>
-                        <span class="badge">À partir de</span>
-                    </div>
-                    <div class="social-proof">
-                        <span class="proof-dot"></span>
-                        <span>127 commandes ce mois · ⭐ 4.9/5</span>
-                    </div>
-
-                    <!-- Size selector -->
-                    <div class="form-group">
-                        <label>Taille</label>
-                        <select id="product-option" style="max-width: 300px;">
-                            <option value="0">Petite (10cm) — 29,99€</option>
-                            <option value="1">Moyenne (15cm) — 39,99€</option>
-                            <option value="2">Grande (20cm) — 49,99€</option>
-                        </select>
-                    </div>
-
-                    <ul class="product-features">
-                        <li><span class="feature-icon">✓</span> Personnalisation totale des 2 textes</li>
-                        <li><span class="feature-icon">✓</span> Impression PLA haute qualité</li>
-                        <li><span class="feature-icon">✓</span> Plusieurs tailles disponibles</li>
-                        <li><span class="feature-icon">✓</span> Livraison partout en France</li>
-                        <li><span class="feature-icon">✓</span> Effet garanti à 100%</li>
-                    </ul>
-
-                    <div class="product-actions">
-                        <button class="btn btn-primary btn-lg" id="add-to-cart-btn" style="flex: 1;">🛒 Ajouter au
-                            panier</button>
-                        <a href="#demo" class="btn btn-secondary btn-lg">Demander une démo</a>
-                    </div>
-                </div>
+            <div class="fascination-item">
+              <div class="fas-icon">🎂</div>
+              <p><strong>"AMOUR"</strong> et <strong>"FAMILLE"</strong> dans un seul objet — la décoration qui change de sens chaque fois qu'on la regarde.</p>
             </div>
-        </div>
-    </section>
-
-    <!-- Demo Section -->
-    <section class="section" id="demo" style="background: var(--color-bg-secondary); border-top: var(--border-subtle);">
-        <div class="container" style="max-width: 600px;">
-            <div class="section-header reveal">
-                <h2>Demander une <span class="gradient-text">Démo</span></h2>
-                <p class="subtitle">Envoyez-nous vos 2 textes et nous vous montrerons un aperçu de votre création.</p>
+            <div class="fascination-item">
+              <div class="fas-icon">🎁</div>
+              <p>Un objet qui génère systématiquement <strong>"Mais c'est impossible... comment ça marche ?!"</strong></p>
             </div>
+          </div>
 
-            <form id="demo-form-dual-text" class="reveal"
-                style="background: var(--color-bg-card); padding: var(--space-8); border-radius: var(--radius-xl); border: var(--border-subtle);">
-                <div class="form-row">
-                    <div class="form-group">
-                        <label for="demo-text1">✏️ Premier texte *</label>
-                        <input type="text" id="demo-text1" placeholder="Ex: AMOUR" required maxlength="20">
-                    </div>
-                    <div class="form-group">
-                        <label for="demo-text2">✏️ Deuxième texte *</label>
-                        <input type="text" id="demo-text2" placeholder="Ex: FAMILY" required maxlength="20">
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label for="demo-email">📧 Votre email *</label>
-                    <input type="email" id="demo-email" placeholder="votre@email.com" required>
-                </div>
-                <button type="submit" class="btn btn-primary btn-lg" style="width: 100%;">✨ Envoyer ma demande de
-                    démo</button>
-                <p
-                    style="font-size: var(--text-xs); color: var(--color-text-muted); margin-top: var(--space-3); text-align: center;">
-                    Nous vous recontacterons par email avec un aperçu de votre création.
-                </p>
-            </form>
+          <div class="product-price-wrap">
+            <span class="card-price" id="product-price-display" style="font-size:var(--text-3xl);">29,99€</span>
+            <span class="badge">À partir de</span>
+          </div>
+
+          <!-- Sélecteur taille -->
+          <div class="form-group" style="margin-bottom:var(--space-6);">
+            <label>Taille</label>
+            <select id="product-option" style="max-width:320px;">
+              <option value="0">Petite — 10cm (29,99€)</option>
+              <option value="1">Moyenne — 15cm (39,99€)</option>
+              <option value="2">Grande — 20cm (49,99€)</option>
+            </select>
+          </div>
+
+          <ul class="product-features" style="margin-bottom:var(--space-6);">
+            <li><span class="feature-icon">✓</span> Personnalisation totale des 2 textes (jusqu'à 20 caractères)</li>
+            <li><span class="feature-icon">✓</span> Impression PLA haute qualité — précision 0,1mm</li>
+            <li><span class="feature-icon">✓</span> 3 tailles disponibles — 10cm, 15cm, 20cm</li>
+            <li><span class="feature-icon">✓</span> Livraison soignée partout en France</li>
+            <li><span class="feature-icon">✓</span> Effet garanti à 100% ou remboursé</li>
+          </ul>
+
+          <!-- CTAs -->
+          <div class="product-actions">
+            <button class="btn btn-primary btn-lg" id="add-to-cart-btn" style="flex:1;">
+              🎨 Configurer &amp; ajouter au panier
+            </button>
+            <a href="#demo" class="btn btn-secondary btn-lg">Demander un aperçu</a>
+          </div>
+
+          <!-- Réassurance post-CTA -->
+          <p style="font-size:var(--text-xs);color:var(--color-text-muted);margin-top:var(--space-4);text-align:center;">
+            ✅ Satisfait ou remboursé 30j · 🔒 Paiement sécurisé · 🚚 Livraison offerte dès 49€
+          </p>
         </div>
-    </section>
 
-    <!-- Footer -->
-    <footer class="footer">
-        <div class="container">
-            <div class="footer-bottom">
-                <span>© 2026 Voxel. Tous droits réservés.</span>
-                <a href="/products.html">← Retour aux produits</a>
-            </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Demo Section -->
+  <section class="section" id="demo" style="background:var(--color-bg-secondary);border-top:var(--border-subtle);">
+    <div class="container" style="max-width:620px;">
+      <div class="section-header reveal">
+        <h2>Demander un <span class="gradient-text">Aperçu Gratuit</span></h2>
+        <p class="subtitle">
+          Envoyez-nous vos 2 textes et recevez un aperçu 3D de votre création par email. Gratuit, sans engagement.
+        </p>
+      </div>
+
+      <form id="demo-form-dual-text" class="reveal" style="background:var(--color-bg-glass);padding:var(--space-8);border-radius:var(--radius-2xl);border:var(--border-subtle);backdrop-filter:blur(12px);">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="demo-text1">✏️ Premier texte *</label>
+            <input type="text" id="demo-text1" placeholder="Ex : AMOUR" required maxlength="20">
+          </div>
+          <div class="form-group">
+            <label for="demo-text2">✏️ Deuxième texte *</label>
+            <input type="text" id="demo-text2" placeholder="Ex : FAMILLE" required maxlength="20">
+          </div>
         </div>
-    </footer>
+        <div class="form-group">
+          <label for="demo-email">📧 Votre email *</label>
+          <input type="email" id="demo-email" placeholder="votre@email.com" required>
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg" style="width:100%;">
+          ✨ Recevoir mon aperçu gratuit
+        </button>
+        <p style="font-size:var(--text-xs);color:var(--color-text-muted);margin-top:var(--space-3);text-align:center;">
+          Nous vous recontactons sous 24h avec un aperçu 3D de votre création. Aucun engagement.
+        </p>
+      </form>
+    </div>
+  </section>
 
-    <script type="module" src="/src/main.js"></script>
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span>© 2026 VoxelPrint. Tous droits réservés.</span>
+        <a href="/products.html" style="color:var(--color-text-muted);">← Retour aux produits</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
 </body>
 
 </html>

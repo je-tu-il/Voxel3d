@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Merci ! Votre création est en cours — VoxelPrint</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" type="image/png" href="/VoxelPrint.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+</head>
+
+<body>
+  <div class="bg-grid"></div>
+  <div id="ambient-glow"></div>
+
+  <!-- Confetti -->
+  <div class="confetti-container" id="confetti-container"></div>
+
+  <!-- Header minimal -->
+  <header class="lp-header">
+    <a href="/" class="nav-logo">
+      <img src="/VoxelPrint.png" alt="VoxelPrint logo" style="height:36px;">
+      <span class="nav-brand">VoxelPrint</span>
+    </a>
+  </header>
+
+  <!-- ==============================
+       PAGE DE REMERCIEMENT
+       ============================== -->
+  <div class="merci-hero">
+    <div class="merci-card" style="animation:scale-in 0.5s cubic-bezier(0.34,1.56,0.64,1) forwards;">
+
+      <!-- Icône success animée -->
+      <div class="merci-icon">✅</div>
+
+      <!-- Confirmation -->
+      <div class="hero-eyebrow" style="margin:0 auto var(--space-5);">
+        <span class="dot"></span>
+        Commande confirmée
+      </div>
+
+      <h1 style="margin-bottom:var(--space-4);font-size:clamp(1.8rem,5vw,2.8rem);">
+        Merci pour votre <span class="gradient-text">confiance</span> !
+      </h1>
+
+      <p style="max-width:480px;margin:0 auto var(--space-6);font-size:var(--text-base);">
+        🎉 Votre commande est enregistrée. Vous recevrez un email de confirmation dans les prochaines minutes avec un récapitulatif et les prochaines étapes.
+      </p>
+
+      <!-- Prochaines étapes rapides -->
+      <div style="background:rgba(46,204,214,0.06);border:var(--border-subtle);border-radius:var(--radius-lg);padding:var(--space-5);margin-bottom:var(--space-8);text-align:left;">
+        <p style="font-weight:700;color:var(--color-text-primary);margin-bottom:var(--space-4);font-family:var(--font-heading);">📋 Ce qui se passe maintenant :</p>
+        <div style="display:flex;flex-direction:column;gap:var(--space-3);">
+          <div style="display:flex;gap:var(--space-3);align-items:flex-start;">
+            <div style="width:28px;height:28px;border-radius:50%;background:var(--gradient-primary);display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:800;color:#fff;flex-shrink:0;">1</div>
+            <p style="font-size:var(--text-sm);margin:0;padding-top:4px;"><strong style="color:var(--color-text-primary);">Email de confirmation</strong> — dans les 15 minutes avec votre récapitulatif.</p>
+          </div>
+          <div style="display:flex;gap:var(--space-3);align-items:flex-start;">
+            <div style="width:28px;height:28px;border-radius:50%;background:var(--gradient-primary);display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:800;color:#fff;flex-shrink:0;">2</div>
+            <p style="font-size:var(--text-sm);margin:0;padding-top:4px;"><strong style="color:var(--color-text-primary);">Aperçu de votre création</strong> — sous 24h, pour votre validation avant impression.</p>
+          </div>
+          <div style="display:flex;gap:var(--space-3);align-items:flex-start;">
+            <div style="width:28px;height:28px;border-radius:50%;background:var(--gradient-primary);display:flex;align-items:center;justify-content:center;font-size:0.75rem;font-weight:800;color:#fff;flex-shrink:0;">3</div>
+            <p style="font-size:var(--text-sm);margin:0;padding-top:4px;"><strong style="color:var(--color-text-primary);">Livraison</strong> — sous 48h après votre validation. Suivi par email.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Séparateur -->
+      <div style="width:100%;height:1px;background:var(--border-subtle);margin-bottom:var(--space-8);"></div>
+
+      <!-- Offre exclusive avec timer — upsell -->
+      <div style="background:rgba(245,166,35,0.06);border:var(--border-gold);border-radius:var(--radius-xl);padding:var(--space-6);margin-bottom:var(--space-6);">
+        <div class="optin-badge" style="margin-bottom:var(--space-4);">⚡ Offre exclusive — Valable encore :</div>
+
+        <!-- Countdown Timer -->
+        <div class="countdown-timer" id="countdown-timer">
+          <div class="timer-block">
+            <span class="timer-value" id="timer-min">29</span>
+            <span class="timer-label">min</span>
+          </div>
+          <span class="timer-sep">:</span>
+          <div class="timer-block">
+            <span class="timer-value" id="timer-sec">59</span>
+            <span class="timer-label">sec</span>
+          </div>
+        </div>
+
+        <h3 style="margin:var(--space-4) 0 var(--space-3);">
+          🎁 <span class="gradient-text-gold">-20% sur votre prochain produit</span>
+        </h3>
+        <p style="font-size:var(--text-sm);margin-bottom:var(--space-5);">
+          En remerciement pour votre première commande, bénéficiez de <strong style="color:var(--color-text-primary);">-20% sur votre prochaine création</strong>. Cette offre expire dans le compteur ci-dessus.
+        </p>
+        <a href="/products.html" class="btn btn-gold btn-lg" style="width:100%;">
+          🛍️ Je profite de mon -20% maintenant
+        </a>
+        <p style="font-size:var(--text-xs);color:var(--color-text-muted);margin-top:var(--space-3);">Le code promo <strong>MERCI20</strong> sera automatiquement appliqué à votre panier.</p>
+      </div>
+
+      <!-- Appel découverte alternatif -->
+      <div style="background:rgba(46,204,214,0.04);border:var(--border-subtle);border-radius:var(--radius-xl);padding:var(--space-6);">
+        <h4 style="margin-bottom:var(--space-3);">💬 Ou parlez-nous de votre projet</h4>
+        <p style="font-size:var(--text-sm);margin-bottom:var(--space-4);">
+          Vous avez une idée originale, un projet de groupe ou une commande spéciale ? Réservez un appel de <strong style="color:var(--color-text-primary);">15 minutes gratuit</strong> avec notre équipe.
+        </p>
+        <a href="mailto:contact@voxelprint.fr?subject=Appel+découverte+VoxelPrint&body=Bonjour,+je+souhaite+discuter+d'un+projet+3D..." class="btn btn-secondary" style="width:100%;">
+          📞 Réserver un appel découverte gratuit →
+        </a>
+      </div>
+
+    </div>
+
+    <!-- Retour boutique -->
+    <div style="margin-top:var(--space-8);text-align:center;">
+      <a href="/" style="color:var(--color-text-muted);font-size:var(--text-sm);">← Retour à l'accueil</a>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+  <script>
+    // Confetti
+    function launchConfetti() {
+      const colors = ['#2eccd6', '#1a7abf', '#f5a623', '#00e676', '#e040fb'];
+      const container = document.getElementById('confetti-container');
+      for (let i = 0; i < 60; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        piece.style.cssText = `
+          left: ${Math.random() * 100}%;
+          background: ${colors[Math.floor(Math.random() * colors.length)]};
+          width: ${6 + Math.random() * 8}px;
+          height: ${6 + Math.random() * 8}px;
+          border-radius: ${Math.random() > 0.5 ? '50%' : '2px'};
+          --dur: ${2 + Math.random() * 3}s;
+          --delay: ${Math.random() * 2}s;
+        `;
+        container.appendChild(piece);
+      }
+    }
+
+    // Countdown
+    function startCountdown() {
+      const total = 29 * 60 + 59;
+      let remaining = total;
+      const minEl = document.getElementById('timer-min');
+      const secEl = document.getElementById('timer-sec');
+      const interval = setInterval(() => {
+        if (remaining <= 0) { clearInterval(interval); return; }
+        remaining--;
+        const m = Math.floor(remaining / 60);
+        const s = remaining % 60;
+        if (minEl) minEl.textContent = String(m).padStart(2, '0');
+        if (secEl) secEl.textContent = String(s).padStart(2, '0');
+      }, 1000);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      launchConfetti();
+      startCountdown();
+    });
+  </script>
+</body>
+
+</html>

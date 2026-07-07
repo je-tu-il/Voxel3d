@@ -23,7 +23,7 @@ export function initScrollReveal() {
     reveals.forEach(el => observer.observe(el));
 }
 
-// 3D tilt effect on cards
+// 3D tilt effect on cards (enhanced transitions)
 export function initTiltCards() {
     const cards = document.querySelectorAll('.tilt-card');
 
@@ -37,10 +37,12 @@ export function initTiltCards() {
             const rotateX = ((y - centerY) / centerY) * -8;
             const rotateY = ((x - centerX) / centerX) * 8;
 
+            card.style.transition = 'none';
             card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateZ(10px)`;
         });
 
         card.addEventListener('mouseleave', () => {
+            card.style.transition = 'transform 0.5s ease';
             card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateZ(0)';
         });
     });
@@ -135,12 +137,39 @@ export function initParallax() {
     window.addEventListener('scroll', update, { passive: true });
 }
 
+// Ambient glow mouse tracker
+export function initAmbientGlow() {
+    const glow = document.getElementById('ambient-glow');
+    if (!glow) return;
+
+    let rafPending = false;
+
+    window.addEventListener('mousemove', (e) => {
+        if (rafPending) return;
+        rafPending = true;
+
+        requestAnimationFrame(() => {
+            glow.style.transform = `translate(${e.clientX - 300}px, ${e.clientY - 300}px)`;
+            rafPending = false;
+        });
+    }, { passive: true });
+
+    document.documentElement.addEventListener('mouseleave', () => {
+        glow.style.opacity = '0';
+    });
+
+    document.documentElement.addEventListener('mouseenter', () => {
+        glow.style.opacity = '1';
+    });
+}
+
 // Initialize all animations
 export function initAllAnimations() {
     initScrollReveal();
     initTiltCards();
     initCounters();
     initParallax();
+    initAmbientGlow();
 
     const particlesContainer = document.querySelector('.particles-container');
     if (particlesContainer) {

@@ -1,6 +1,5 @@
 // ========================================
-// Obj3D — Universal Entry Point
-// Handles all pages via pathname detection
+// VoxelPrint — Universal Entry Point v2.0
 // ========================================
 import './style.css';
 import { initCartBadge, cart, updateCartBadge } from './js/cart.js';
@@ -20,6 +19,8 @@ document.addEventListener('DOMContentLoaded', () => {
     initCartBadge();
     initAllAnimations();
     initDiscountPopup();
+    initFAQ();
+    initTicker();
     document.body.classList.add('page-enter');
 
     // Route per-page logic
@@ -43,7 +44,7 @@ document.addEventListener('DOMContentLoaded', () => {
     } else if (path.includes('admin')) {
         initAdmin();
     }
-    // products.html => no extra init needed
+    // products.html, lp.html, merci.html => no extra init needed
 });
 
 // ========================================
@@ -56,9 +57,9 @@ function initNavigation() {
 
     if (nav) {
         window.addEventListener('scroll', () => {
-            nav.classList.toggle('scrolled', window.scrollY > 50);
+            nav.classList.toggle('scrolled', window.scrollY > 30);
         }, { passive: true });
-        if (window.scrollY > 50) nav.classList.add('scrolled');
+        if (window.scrollY > 30) nav.classList.add('scrolled');
     }
     if (toggle && links) {
         toggle.addEventListener('click', () => {
@@ -75,17 +76,68 @@ function initNavigation() {
 }
 
 // ========================================
+// TICKER — Infinite scroll social proof
+// ========================================
+function initTicker() {
+    const track = document.getElementById('ticker');
+    if (!track) return;
+    // Clone all children for seamless loop
+    const clone = track.innerHTML;
+    track.innerHTML += clone;
+}
+
+// ========================================
+// FAQ — Accordion
+// ========================================
+function initFAQ() {
+    const items = document.querySelectorAll('.faq-item');
+    items.forEach(item => {
+        const question = item.querySelector('.faq-question');
+        if (!question) return;
+        question.addEventListener('click', () => {
+            const isOpen = item.classList.contains('active');
+            // Close all
+            items.forEach(i => i.classList.remove('active'));
+            // Toggle current
+            if (!isOpen) item.classList.add('active');
+        });
+    });
+}
+
+// ========================================
 // HOME PAGE
 // ========================================
 function initHomePage() {
+    // Main optin form
     const form = document.getElementById('newsletter-form');
     if (form) {
         form.addEventListener('submit', (e) => {
             e.preventDefault();
-            const input = form.querySelector('input[type="email"]');
+            const input = form.querySelector('input[type="email"]') || document.getElementById('optin-email');
+            if (input && input.value) {
+                const code = registerEmail(input.value);
+                if (code) {
+                    form.innerHTML = `
+                        <div style="text-align:center;padding:var(--space-6);">
+                            <div style="font-size:2.5rem;margin-bottom:var(--space-3);">🎉</div>
+                            <p style="font-weight:700;color:var(--color-text-primary);margin-bottom:var(--space-2);">Guide envoyé !</p>
+                            <p style="font-size:var(--text-sm);">Vérifiez votre boîte email. Votre code promo <strong style="color:var(--color-accent-cyan);">${code}</strong> est dedans.</p>
+                        </div>
+                    `;
+                }
+            }
+        });
+    }
+
+    // Popup form
+    const popupForm = document.getElementById('popup-form');
+    if (popupForm) {
+        popupForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const input = popupForm.querySelector('input[type="email"]');
             if (input && input.value) {
                 registerEmail(input.value);
-                input.value = '';
+                document.getElementById('discount-popup')?.classList.remove('active');
             }
         });
     }
@@ -99,12 +151,12 @@ function initProductPage(productId) {
     if (!product) return;
 
     const optionSelect = document.getElementById('product-option');
-    const priceDisplay = document.querySelector('.card-price');
+    const priceDisplay = document.getElementById('product-price-display');
 
-    if (optionSelect) {
+    if (optionSelect && priceDisplay) {
         optionSelect.addEventListener('change', () => {
             const option = product.options[optionSelect.value];
-            if (priceDisplay) priceDisplay.textContent = option.price.toFixed(2) + '€';
+            if (option) priceDisplay.textContent = option.price.toFixed(2) + '€';
         });
     }
 
@@ -114,7 +166,7 @@ function initProductPage(productId) {
             const optionIndex = parseInt(optionSelect?.value || '0');
             cart.addItem(product, optionIndex);
             updateCartBadge();
-            showToast(`${product.icon} "${product.name}" ajouté au panier !`, 'success');
+            showToast(`✅ "${product.name}" ajouté au panier !`, 'success');
         });
     }
 }
@@ -135,8 +187,8 @@ function renderCart() {
             <div class="cart-empty">
                 <div class="empty-icon">🛒</div>
                 <h2>Votre panier est vide</h2>
-                <p style="margin-bottom: var(--space-8);">Découvrez nos créations 3D uniques et personnalisables.</p>
-                <a href="/products.html" class="btn btn-primary btn-lg">Découvrir nos produits</a>
+                <p style="margin-bottom:var(--space-8);">Découvrez nos créations 3D uniques et personnalisables.</p>
+                <a href="/products.html" class="btn btn-primary btn-lg">🎨 Découvrir nos créations</a>
             </div>
         `;
         return;
@@ -146,7 +198,7 @@ function renderCart() {
         <div class="cart-layout">
             <div class="cart-items">
                 ${cart.items.map((item, index) => `
-                    <div class="cart-item" style="animation: fade-in 0.3s ease ${index * 80}ms both;">
+                    <div class="cart-item" style="animation:fade-in 0.3s ease ${index * 80}ms both;">
                         <div class="cart-item-image">${item.icon}</div>
                         <div class="cart-item-info">
                             <h4>${item.name}</h4>
@@ -164,13 +216,17 @@ function renderCart() {
             </div>
 
             <div class="cart-summary">
-                <h3>Résumé</h3>
+                <h3>Résumé de commande</h3>
                 <div class="summary-row">
                     <span>Sous-total</span>
                     <span>${cart.getSubtotal().toFixed(2)}€</span>
                 </div>
+                <div class="summary-row">
+                    <span>Livraison</span>
+                    <span style="color:var(--color-accent-green);">${cart.getSubtotal() >= 49 ? 'Offerte 🎉' : '4,90€'}</span>
+                </div>
                 ${cart.discount ? `
-                    <div class="summary-row" style="color: var(--color-accent-green);">
+                    <div class="summary-row" style="color:var(--color-accent-green);">
                         <span>Réduction (${cart.discount.percent}%)</span>
                         <span>-${cart.getDiscountAmount().toFixed(2)}€</span>
                     </div>
@@ -183,12 +239,15 @@ function renderCart() {
                     <span>Total</span>
                     <span class="amount">${cart.getTotal().toFixed(2)}€</span>
                 </div>
-                <a href="/checkout.html" class="btn btn-primary btn-lg" style="width: 100%; margin-top: var(--space-4);">
-                    Passer commande →
+                <a href="/checkout.html" class="btn btn-primary btn-lg" style="width:100%;margin-top:var(--space-4);">
+                    🔒 Passer commande →
                 </a>
-                <a href="/products.html" class="btn btn-secondary btn-sm" style="width: 100%; margin-top: var(--space-2);">
+                <a href="/products.html" class="btn btn-secondary btn-sm" style="width:100%;margin-top:var(--space-3);">
                     ← Continuer mes achats
                 </a>
+                <p style="font-size:var(--text-xs);color:var(--color-text-muted);text-align:center;margin-top:var(--space-3);">
+                    ✅ Satisfait ou remboursé 30j · 🔒 Paiement sécurisé SSL
+                </p>
             </div>
         </div>
     `;
