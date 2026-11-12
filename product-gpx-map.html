@@ -50,11 +50,16 @@
     <div class="container">
       <div class="product-layout">
 
+        <!-- 3D GPX Track & Relief Visualizer -->
         <div class="product-gallery reveal-left">
-          <div class="gallery-placeholder" style="min-height:460px;width:100%;background:linear-gradient(135deg,rgba(46,204,214,0.12),rgba(26,122,191,0.18));">
-            <span style="font-size:6rem;z-index:1;position:relative;">🏃</span>
-            <p style="font-size:var(--text-sm);color:var(--color-text-muted);margin-top:var(--space-4);z-index:1;position:relative;">📸 Photo du produit à ajouter</p>
+          <div class="product-3d-box" id="gpx-3d-canvas" style="min-height:460px;width:100%;background:radial-gradient(ellipse at center, rgba(14,28,45,0.9), #030a10);border-radius:var(--radius-2xl);position:relative;overflow:hidden;border:1px solid rgba(46,204,214,0.25);">
+            <!-- Three.js GPX Canvas -->
           </div>
+          <div class="view-toggles" style="display:flex;gap:8px;margin-top:12px;justify-content:center;">
+            <button id="btn-gpx-rotate" class="btn btn-primary btn-sm" style="font-size:12px;padding:6px 12px;">🔄 Orbite 3D</button>
+            <button id="btn-gpx-glow" class="btn btn-secondary btn-sm" style="font-size:12px;padding:6px 12px;">✨ Tracé Néon</button>
+          </div>
+          <span class="card-badge" style="top:var(--space-5);left:var(--space-5);background:var(--gradient-electric);">Tracé 3D Élite</span>
         </div>
 
         <div class="product-info reveal-right">
