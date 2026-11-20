@@ -50,12 +50,16 @@
     <div class="container">
       <div class="product-layout">
 
+        <!-- Topographic 3D Relief Interactive Canvas -->
         <div class="product-gallery reveal-left">
-          <div class="gallery-placeholder" style="min-height:460px;width:100%;background:linear-gradient(135deg,rgba(0,229,255,0.15),rgba(26,122,191,0.15));">
-            <span style="font-size:6rem;z-index:1;position:relative;">🗺️</span>
-            <p style="font-size:var(--text-sm);color:var(--color-text-muted);margin-top:var(--space-4);z-index:1;position:relative;">📸 Photo du produit à ajouter</p>
+          <div class="product-3d-box" id="map-3d-canvas" style="min-height:460px;width:100%;background:radial-gradient(ellipse at center, rgba(14,28,45,0.9), #030a10);border-radius:var(--radius-2xl);position:relative;overflow:hidden;border:1px solid rgba(46,204,214,0.25);">
+            <!-- Three.js Topo Canvas -->
           </div>
-          <span class="card-badge" style="top:var(--space-5);left:var(--space-5);background:var(--gradient-electric);">Nouveau</span>
+          <div class="view-toggles" style="display:flex;gap:8px;margin-top:12px;justify-content:center;">
+            <button id="btn-topo-rotate" class="btn btn-primary btn-sm" style="font-size:12px;padding:6px 12px;">🔄 Orbite 3D</button>
+            <button id="btn-topo-relief" class="btn btn-secondary btn-sm" style="font-size:12px;padding:6px 12px;">⛰️ Relief Hypsométrique</button>
+          </div>
+          <span class="card-badge" style="top:var(--space-5);left:var(--space-5);background:var(--gradient-electric);">Nouveau · 3D Temps Réel</span>
         </div>
 
         <div class="product-info reveal-right">

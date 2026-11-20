@@ -10,6 +10,7 @@ import { getProductById } from './js/products.js';
 import { initDualTextDemo, initMapDemo, initGpxDemo } from './js/demo.js';
 import { initCheckout } from './js/checkout.js';
 import { initAdmin, trackPageView } from './js/admin.js';
+import { initHeroViewer, initDualTextSimulator, initReliefMapSimulator, initGpxTrackSimulator } from './js/threeViewer.js';
 
 // ========================================
 // Common init (every page)
@@ -32,12 +33,33 @@ document.addEventListener('DOMContentLoaded', () => {
     } else if (path.includes('product-dual-text')) {
         initProductPage('dual-text');
         initDualTextDemo();
+        const sim = initDualTextSimulator('#dual-text-3d-canvas');
+        if (sim) {
+            document.getElementById('btn-view-left')?.addEventListener('click', () => sim.viewFromLeft());
+            document.getElementById('btn-view-right')?.addEventListener('click', () => sim.viewFromRight());
+            const t1 = document.getElementById('demo-text1');
+            const t2 = document.getElementById('demo-text2');
+            const updateTexts = () => {
+                if (t1 && t2) sim.updateTexts(t1.value || 'AMOUR', t2.value || 'TOUJOURS');
+            };
+            t1?.addEventListener('input', updateTexts);
+            t2?.addEventListener('input', updateTexts);
+        }
     } else if (path.includes('product-3d-map')) {
         initProductPage('3d-map');
         initMapDemo();
+        const topo = initReliefMapSimulator('#map-3d-canvas');
+        if (topo) {
+            document.getElementById('btn-topo-rotate')?.addEventListener('click', () => topo.toggleAutoRotate());
+            document.getElementById('btn-topo-relief')?.addEventListener('click', () => topo.toggleWireframe());
+        }
     } else if (path.includes('product-gpx-map')) {
         initProductPage('gpx-map');
         initGpxDemo();
+        const gpx = initGpxTrackSimulator('#gpx-3d-canvas');
+        if (gpx) {
+            document.getElementById('btn-gpx-rotate')?.addEventListener('click', () => gpx.toggleAutoRotate());
+        }
     } else if (path.includes('cart')) {
         initCartPage();
     } else if (path.includes('checkout')) {
@@ -109,6 +131,40 @@ function initFAQ() {
 // HOME PAGE
 // ========================================
 function initHomePage() {
+    // 3D Procedural Hero Viewer (img2threejs)
+    const heroViewer = initHeroViewer('#hero-3d-container');
+    if (heroViewer) {
+        document.querySelectorAll('.hud-pill').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.hud-pill').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                heroViewer.setTheme(btn.dataset.theme);
+            });
+        });
+
+        const btnExplode = document.getElementById('btn-explode');
+        if (btnExplode) {
+            btnExplode.addEventListener('click', () => {
+                const isExp = heroViewer.toggleExplode();
+                btnExplode.classList.toggle('active', isExp);
+                btnExplode.textContent = isExp ? '🧩 Recomposer' : '💥 Éclater Voxels';
+            });
+        }
+
+        const btnAuto = document.getElementById('btn-autorotate');
+        if (btnAuto) {
+            btnAuto.addEventListener('click', () => {
+                const isRot = heroViewer.toggleAutoRotate();
+                btnAuto.classList.toggle('active', isRot);
+            });
+        }
+
+        const btnReset = document.getElementById('btn-reset');
+        if (btnReset) {
+            btnReset.addEventListener('click', () => heroViewer.resetCamera());
+        }
+    }
+
     // Main optin form
     const form = document.getElementById('newsletter-form');
     if (form) {
