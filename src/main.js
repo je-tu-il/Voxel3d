@@ -9,12 +9,13 @@ import { showToast } from './js/toast.js';
 import { getProductById } from './js/products.js';
 import { initDualTextDemo, initMapDemo, initGpxDemo } from './js/demo.js';
 import { initCheckout } from './js/checkout.js';
-import { initAdmin } from './js/admin.js';
+import { initAdmin, trackPageView } from './js/admin.js';
 
 // ========================================
 // Common init (every page)
 // ========================================
 document.addEventListener('DOMContentLoaded', () => {
+    trackPageView();          // ← Tracking trafic (chaque page)
     initNavigation();
     initCartBadge();
     initAllAnimations();

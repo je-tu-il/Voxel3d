@@ -35,6 +35,14 @@
       <a href="#faq">FAQ</a>
     </div>
     <div class="flex items-center gap-4">
+      <!-- Sélecteur de Langue -->
+      <div class="lang-selector" style="display:inline-flex; align-items:center; background:rgba(255,255,255,0.06); border:1px solid rgba(46,204,214,0.25); border-radius:20px; padding:3px 10px; font-size:12px;">
+        <span id="btn-lang-fr" style="cursor:pointer; font-weight:bold; color:#2eccd6;" onclick="window.switchLang('fr')">FR</span>
+        <span style="margin:0 5px; opacity:0.4;">|</span>
+        <span id="btn-lang-en" style="cursor:pointer; color:#8ba8c0;" onclick="window.switchLang('en')">EN</span>
+        <span style="margin:0 5px; opacity:0.4;">|</span>
+        <span id="btn-lang-de" style="cursor:pointer; color:#8ba8c0;" onclick="window.switchLang('de')">DE</span>
+      </div>
       <a href="/cart.html" class="nav-cart">
         🛒 <span>Panier</span>
         <span class="cart-badge" id="cart-badge">0</span>
@@ -73,6 +81,10 @@
         <div class="trust-item">
           <div class="trust-icon">🇫🇷</div>
           Fabriqué en France
+        </div>
+        <div class="trust-item">
+          <div class="trust-icon">🛡️</div>
+          Norme EN 71-3 &amp; Marquage CE
         </div>
       </div>
 
@@ -558,6 +570,38 @@
   </div>
 
   <script type="module" src="/src/main.js"></script>
+
+  <!-- Script Switch Langue & Conformité -->
+  <script>
+    window.switchLang = function(lang) {
+      document.querySelectorAll('#btn-lang-fr, #btn-lang-en, #btn-lang-de').forEach(el => {
+        el.style.fontWeight = 'normal';
+        el.style.color = '#8ba8c0';
+      });
+      const activeBtn = document.getElementById('btn-lang-' + lang);
+      if (activeBtn) {
+        activeBtn.style.fontWeight = 'bold';
+        activeBtn.style.color = '#2eccd6';
+      }
+      if (lang === 'en') {
+        const title = document.querySelector('.hero-title');
+        if (title) title.innerHTML = 'Turn a Memory<br>into a <span class="gradient-text-electric">3D Masterpiece</span>';
+        const sub = document.querySelector('.hero-subtitle');
+        if (sub) sub.innerHTML = 'Delivered in <strong>48h</strong> directly to your home.<br>100% custom, safe EN 71-3 certified materials.';
+      } else if (lang === 'de') {
+        const title = document.querySelector('.hero-title');
+        if (title) title.innerHTML = 'Verwandeln Sie Erinnerungen<br>in ein <span class="gradient-text-electric">3D-Meisterwerk</span>';
+        const sub = document.querySelector('.hero-subtitle');
+        if (sub) sub.innerHTML = 'Lieferung in <strong>48 Stunden</strong>.<br>100% individuell, EN 71-3 zertifizierte Materialien.';
+      } else {
+        const title = document.querySelector('.hero-title');
+        if (title) title.innerHTML = 'Transformez un Souvenir<br>en <span class="gradient-text-electric">Chef-d'Œuvre 3D</span>';
+        const sub = document.querySelector('.hero-subtitle');
+        if (sub) sub.innerHTML = 'Livré en <strong>48h</strong> directement chez vous.<br>Chaque pièce est unique, entièrement personnalisée, imprimée avec passion.';
+      }
+    };
+  </script>
 </body>
+
 
 </html>

@@ -1,0 +1,27 @@
+Idee buis paie monchrome pls couleurs course pre faite
+Langue site
+Crack site 2 Onglet reseau refresh search "sk-"
+
+Si vous vendez vos impressions 3D et que l’objet est considere comme un jouet, votre filament doit avoir un rapport EN 71-3. C’est le test de migration, celui qui mesure ce qui sort reellement de la piece quand un enfant la met a la bouche.
+
+Je vous donne trois exemples de marques qui publient ce document : Bambu Lab avec le PLA Pure, Polymaker qui met ses rapports SGS en ligne reference par reference, et Nanovia, fabricant breton.
+
+Pour chercher par vous-memes : tapez le nom de la marque suivi de EN 71-3, et verifiez toujours le document sur le site du fabricant. Attention, c’est par reference et pas par marque. Un rapport sur le blanc ne couvre pas le rouge.
+
+Il reste une derniere etape, le marquage CE.
+
+========================================================
+--- POINTS COMPRIS ET ACTIONS A MENER ---
+========================================================
+[ ] Business Model : Structurer l'offre d'impression 3D avec differenciation tarifaire monochrome vs multi-couleurs et modules de cours pre-faits.
+[ ] Internationalisation : Mettre en place un selecteur multilingue sur le site web.
+[ ] Securite cles API : Filtrer et verifier que le site ne diffuse aucune cle privee ou cle API en clair ('sk-...') dans les assets ou le trafic reseau.
+[ ] Conformite Reglementaire Jouets / Impression 3D :
+  - Repertoire et documentation des filaments conformes a la norme EN 71-3 (migration chimique pour jouets d'enfants) par couleur/reference (Bambu Lab PLA Pure, Polymaker SGS, Nanovia).
+  - Preparation de la documentation technique pour le marquage CE obligatoire a la vente.
+
+========================================================
+--- REPONSES AUX QUESTIONS POSEES ---
+========================================================
+* Comment securiser legalement la vente d'objets 3D pour enfants ?
+  -> L'application de la norme EN 71-3 est imperative des qu'un produit est susceptible d'etre manipule ou porte a la bouche par un enfant de moins de 14 ans. Vous devez conserver le rapport d'analyse du fournisseur pour chaque coloris precis de bobine utilise et editer une Declaration de Conformite UE avec le marquage CE sur le packaging.

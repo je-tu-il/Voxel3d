@@ -6,14 +6,14 @@
 // ========================================
 
 export const SITE = {
-    name: 'Voxel',
+    name: 'VoxelPrint',
     tagline: 'Impressions 3D Sur Mesure',
     logo: '🎲',  // Replace with <img> tag when you have a logo file
-    email: 'contact@voxel3d.fr',
-    copyright: `© ${new Date().getFullYear()} Voxel. Tous droits réservés.`,
+    email: 'contact@voxelprint.fr',
+    copyright: `© ${new Date().getFullYear()} VoxelPrint. Tous droits réservés.`,
     currency: '€',
     discountPercent: 10,
-    adminPassword: 'admin3d2024', // ⚠️ Change this!
+    adminPassword: '@19283746', // ⚠️ Change this!
 };
 
 // ========================================

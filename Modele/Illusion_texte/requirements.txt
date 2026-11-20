@@ -1,0 +1,4 @@
+numpy
+matplotlib
+manifold3d
+trimesh
