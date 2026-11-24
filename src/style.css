@@ -2333,3 +2333,22 @@ p { color: var(--color-text-secondary); line-height: 1.75; }
     max-width: 100%;
   }
 }
+
+.hero-title { letter-spacing: -.045em; text-wrap: balance; }
+.hero-subtitle { max-width: 57ch; line-height: 1.65; }
+.hero-cta { gap: .75rem; flex-wrap: wrap; }
+.hero-cta a, .hero-cta button { min-height: 44px; }
+.section-header { text-wrap: balance; }
+.card { border-color: rgb(204 163 113 / 26%); }
+.card-title { text-wrap: pretty; }
+.trust-strip-hero { row-gap: .75rem; }
+:where(a, button, input, select, textarea):focus-visible { outline: 3px solid #e9b987; outline-offset: 4px; }
+@media (max-width: 560px) {
+  .hero-content { min-width: 0; }
+  .hero-title { font-size: clamp(2rem, 9vw, 3.25rem); }
+  .hero-cta > * { flex: 1 1 12rem; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero .particles-container { display: none; }
+  .reveal, .reveal-left, .reveal-right { opacity: 1; transform: none; transition: none; }
+}

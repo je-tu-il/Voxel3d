@@ -15,6 +15,8 @@ export default defineConfig({
     rollupOptions: {
       input: {
         main: resolve(__dirname, 'index.html'),
+        lp: resolve(__dirname, 'lp.html'),
+        merci: resolve(__dirname, 'merci.html'),
         products: resolve(__dirname, 'products.html'),
         'product-dual-text': resolve(__dirname, 'product-dual-text.html'),
         'product-3d-map': resolve(__dirname, 'product-3d-map.html'),
